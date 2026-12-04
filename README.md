@@ -1,55 +1,57 @@
 # web-cheat-terminal
 
-نسخه وب cheat-terminal — چیت‌شیت‌هات رو از مرورگر بگرد، بدون نصب هیچی. همون دستورهای نسخه ترمینال (لینوکس، پاورشل، داکر، گیت) با جست‌وجوی زنده، دسته‌بندی، فیلتر کاربردی بودن و کپی با یه کلیک.
+> [فارسی](README_fa.md)
 
-**سایت زنده:** https://web-cheat-terminal.terminal88project.workers.dev
+The web version of cheat-terminal — search your cheat sheets from the browser, without installing anything. The same commands as the terminal version (Linux, PowerShell, Docker, Git) with live search, categories, usefulness filter and one-click copy.
 
-- **جست‌وجوی زنده** موقع تایپ — توی دستور، عنوان، توضیح و تگ‌ها. بهترین نتیجه اول میاد: دستوری که دقیقاً همون چیزیه که تایپ کردی اول، بعد دستوری که باهاش شروع می‌شه، بعد بقیه.
-- **مرورگر کامل**: سایدبار دسته‌ها با تعداد زنده، لیست نتایج، و پنل جزئیات که دستور رو بهت یاد می‌ده — چیکار می‌کنه، مثال (اگه داشته باشه)، و تگ‌هاش.
-- **کپی** هر دستور با یه کلیک
-- **فیلتر کاربردی بودن**: Essential ،Common یا Advanced — هر دستور یه درجه داره
-- **علاقه‌مندی‌ها**: به دستورهایی که زیاد استفاده می‌کنی ستاره بده؛ فقط توی مرورگر خودت ذخیره می‌شه
-- **تاریخچه**: دستورهایی که اخیراً دیدی یا کپی کردی، همون توی سایدبار. روشون کلیک کن دوباره باز می‌شن، هر وقت خواستی پاکشون کن. اینم مثل علاقه‌مندی‌ها فقط توی مرورگر خودت ذخیره می‌شه
-- **بدون ثبت‌نام، بدون لاگین** — بازدیدکننده فقط می‌تونه بگرده و کپی کنه، هیچ‌جوره نمی‌تونه چیزی اضافه یا عوض کنه
+**Live site:** https://web-cheat-terminal.terminal88project.workers.dev
 
-## پنل ادمین
+- **Live search** while you type — in the command, title, description and tags. The best result comes first: the command that is exactly what you typed, then commands starting with it, then the rest.
+- **A full browser**: category sidebar with live counts, results list, and a detail pane that teaches you the command — what it does, an example (if it has one), and its tags.
+- **Copy** any command with one click.
+- **Usefulness filter**: Essential, Common or Advanced — every command has a grade.
+- **Favorites**: star the commands you use a lot; saved only in your own browser.
+- **History**: commands you recently viewed or copied, right there in the sidebar. Click them to open again, clear them whenever you like. Like favorites, this is stored only in your own browser.
+- **No sign-up, no login** — visitors can only browse and copy; there is no way to add or change anything.
 
-مدیریت محتوا فقط دست صاحب سایته، از صفحه `/admin` با رمز عبور — آدرس رو توی مرورگر تایپ کن، توی سایت هیچ لینکی بهش نیست:
+## Admin panel
 
-- اضافه، ویرایش و حذف دستور (دستور، عنوان، توضیح، دسته، تگ، مثال، سطح کاربرد)
-- اضافه، ویرایش و حذف دسته (حذف دسته‌ای که دستور داره، اول باید دستورهاش رو جابه‌جا یا پاک کنی)
-- پیدا کردن سریع هرچی: لیست دستورها جست‌وجوی زنده داره، به‌علاوه فیلتر دسته و سطح کاربرد، و صفحه‌به‌صفحه لود می‌شه تا همیشه سریع بمونه.
-- ایمپورت و اکسپورت با فایل: همه‌چی رو به‌صورت یه فایل JSON دانلود کن، ویرایشش کن و برگردون تو. ایمپورت اول پیش‌نمایش نشون می‌ده — چندتا جدیده، چندتا آپدیت می‌شه، چندتا بدون تغییر می‌مونه — و یه دستور موجود رو فقط وقتی آپدیت می‌کنه که فایل حرف بیشتری برای گفتن داشته باشه.
-- ورود با رمز عبور — رمز توی کد نیست، با `wrangler secret` ست می‌شه (پایین رو ببین). تا وقتی رمز ست نشده، ورود ادمین کلاً غیرفعاله — هیچ رمز پیش‌فرضی روی سایت زنده کار نمی‌کنه.
+Content management belongs only to the site owner, from the `/admin` page with a password — type the address in the browser, there is no link to it anywhere on the site:
 
-## اجرای محلی
+- Add, edit and delete commands (command, title, description, category, tags, example, usefulness level)
+- Add, edit and delete categories (deleting a category that has commands first requires moving or deleting its commands)
+- Find anything fast: the command list has live search, plus category and usefulness filters, and loads page by page so it stays fast.
+- Import and export with files: download everything as one JSON file, edit it and put it back. Import shows a preview first — how many are new, how many will update, how many stay unchanged — and only updates an existing command when the file has more to say.
+- Login with a password — the password is not in the code, it is set with `wrangler secret` (see below). Until a password is set, admin login is disabled entirely — no default password works on the live site.
+
+## Run locally
 
 ```sh
 git clone https://github.com/erffanhub-00/web-cheat-terminal.git
 cd web-cheat-terminal
 npm install
-npm run seed:local   # دیتابیس محلی رو می‌سازه و از data/seed.json پرش می‌کنه
+npm run seed:local   # builds the local database and fills it from data/seed.json
 npm run dev          # http://localhost:8787
 ```
 
-برای تست محلی، یه فایل به اسم `.dev.vars` بساز و یه رمز برای استفاده محلی خودت توش بذار:
+For local testing, create a file called `.dev.vars` and put a password of your own choosing in it for local use:
 
 ```sh
-ADMIN_PASSWORD=<یه رمزی که خودت برای تست محلی انتخاب می‌کنی>
+ADMIN_PASSWORD=<a password you choose for local testing>
 ```
 
-این فایل فقط روی کامپیوتر خودت می‌مونه — gitignore شده و هیچ‌وقت کامیت نمی‌شه. روی سایت واقعی رمز از سکرت ورکر میاد.
+This file stays only on your own computer — it is gitignored and never committed. On the real site the password comes from the Worker secret.
 
-## دیپلوی روی Cloudflare (رایگان)
+## Deploy on Cloudflare (free)
 
-سایت همین حالا هم دیپلوی شده: https://web-cheat-terminal.terminal88project.workers.dev — دیتابیس D1 اسمش `cheat-terminal` هست (آی‌دی `f5ed3d74-8468-4496-8e72-c80b12d1bbd7`). برای دیپلوی دوباره یا از اول:
+The site is already deployed: https://web-cheat-terminal.terminal88project.workers.dev — the D1 database is called `cheat-terminal`. To deploy again or from scratch:
 
 ```sh
 npx wrangler login
 npx wrangler d1 create cheat-terminal
 ```
 
-آی‌دی‌ای که چاپ می‌شه رو بذار جای `database_id` توی `wrangler.toml`، بعد:
+Put the printed ID in place of `database_id` in `wrangler.toml`, then:
 
 ```sh
 npx wrangler d1 migrations apply cheat-terminal --remote
@@ -58,39 +60,45 @@ npx wrangler secret put ADMIN_PASSWORD
 npx wrangler deploy
 ```
 
-سایت روی `https://web-cheat-terminal.<your-subdomain>.workers.dev` بالا میاد. رمز ادمین رو با این دستور ست می‌کنی:
+The site comes up on `https://web-cheat-terminal.<your-subdomain>.workers.dev`. Set the admin password with:
 
 ```sh
 npx wrangler secret put ADMIN_PASSWORD
 ```
 
-بعد از وارد کردن رمز، اون رمز هم برای ورود به پنل ادمینه، هم کلید امضای نشست‌ها — عوض کردنش همه نشست‌های قبلی رو باطل می‌کنه.
+After entering the password, that password is both the admin panel login and the session-signing key — changing it invalidates all previous sessions.
 
 ## API
 
-همه خروجی‌ها JSON هستن:
+All output is JSON:
 
-- `GET /api/categories` — دسته‌ها با تعداد دستور
-- `GET /api/entries?q=&category=&level=&ids=&limit=&offset=` — جست‌وجو و فیلتر؛ `level` عدد (۱ تا ۳) یا اسم (essential/common/advanced) می‌گیره؛ `ids` لیست آی‌دی با کاما برای علاقه‌مندی‌ها
-- `GET /api/entries/:id` — یه دستور
-- `POST /api/admin/login` — ‏`{ "password": "..." }`‏، کوکی نشست می‌ذاره
-- `GET /api/admin/me` ،`POST /api/admin/logout`
-- `GET/POST /api/admin/entries` ،`PUT/DELETE /api/admin/entries/:id`
-- `GET/POST /api/admin/categories` ،`PUT/DELETE /api/admin/categories/:name`
-- `GET /api/admin/export` — دانلود همه دستورها و دسته‌ها به‌صورت یه فایل JSON (فرمت سید)
-- `POST /api/admin/import` — آپلود فایل JSON؛ با `?dryRun=1` پیش‌نمایش ایمپورت رو نشون می‌ده بدون اینکه چیزی بنویسه
+- `GET /api/categories` — categories with command counts
+- `GET /api/entries?q=&category=&level=&ids=&limit=&offset=` — search and filter; `level` takes a number (1 to 3) or a name (essential/common/advanced); `ids` is a comma-separated list of IDs for favorites
+- `GET /api/entries/:id` — one command
+- `POST /api/admin/login` — `{ "password": "..." }`, sets a session cookie
+- `GET /api/admin/me`, `POST /api/admin/logout`
+- `GET/POST /api/admin/entries`, `PUT/DELETE /api/admin/entries/:id`
+- `GET/POST /api/admin/categories`, `PUT/DELETE /api/admin/categories/:name`
+- `GET /api/admin/export` — download all commands and categories as one JSON file (seed format)
+- `POST /api/admin/import` — upload a JSON file; with `?dryRun=1` it shows the import preview without writing anything
 
-## تست
+## Tests
 
 ```sh
 npm test
 ```
 
-تست‌های واحد برای هندلرهای API (جست‌وجو و رتبه‌بندی، فیلتر، سطح، CRUD، ورود/رد ادمین) — همه باید سبز باشن. برای اسموک‌تست واقعی هم `bash scripts/smoke-test.sh` رو اجرا کن: سرور محلی رو بالا می‌یاره و صفحه‌ها و API رو با curl چک می‌کنه (صفحه اصلی، `/api/categories`، رتبه‌بندی جست‌وجو، ورود ادمین با رمز اشتباه باید ۴۰۱ بده).
+Unit tests for the API handlers (search and ranking, filters, levels, CRUD, admin login/rejection) — all should be green. For a real smoke test, run `bash scripts/smoke-test.sh`: it starts the local server and checks the pages and API with curl (home page, `/api/categories`, search ranking, admin login with a wrong password must return 401).
 
-## تکنولوژی
+## Tech
 
-Cloudflare Workers (جاوااسکریپت ساده، بدون بیلد) + D1 (همون SQLite) + فرانت استاتیک روی خود ورکر. بدون وابستگی ران‌تایم؛ فقط wrangler برای توسعه و دیپلوی لازمه.
+Cloudflare Workers (plain JavaScript, no build step) + D1 (the same SQLite) + static frontend on the Worker itself. No runtime dependencies; only wrangler is needed for development and deploy.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
 
 ## Me
 
