@@ -8,7 +8,7 @@ compatibility_date = "2026-11-18"
 [[d1_databases]]
 binding = "DB"
 database_name = "cheat-terminal"
-database_id = "f5ed3d74-8468-4496-8e72-c80b12d1bbd7"
+database_id = "602c3145-77bb-44c2-9396-dee965bc3ce1"
 migrations_dir = "migrations"
 
 # Static frontend (public/). The Worker serves API + /admin itself and lets
