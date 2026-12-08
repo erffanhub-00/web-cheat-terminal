@@ -8,7 +8,7 @@ jobs:
   deploy:
     uses: erffanhub-00/website-erffan/.github/workflows/deploy-worker.yml@main
     with:
-      node-version: '20'
+      node-version: '24'
       gate: npm test
       d1-database: cheat-terminal
     secrets: inherit
