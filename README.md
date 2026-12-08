@@ -4,7 +4,7 @@
 
 The web version of cheat-terminal — search your cheat sheets from the browser, without installing anything. The same commands as the terminal version (Linux, PowerShell, Docker, Git) with live search, categories, usefulness filter and one-click copy.
 
-**Live site:** https://web-cheat-terminal.terminal88project.workers.dev
+**Live site:** https://web-cheat-terminal.erffanhub.workers.dev
 
 - **Live search** while you type — in the command, title, description and tags. The best result comes first: the command that is exactly what you typed, then commands starting with it, then the rest.
 - **A full browser**: category sidebar with live counts, results list, and a detail pane that teaches you the command — what it does, an example (if it has one), and its tags.
@@ -44,7 +44,7 @@ This file stays only on your own computer — it is gitignored and never committ
 
 ## Deploy on Cloudflare (free)
 
-The site is already deployed: https://web-cheat-terminal.terminal88project.workers.dev — the D1 database is called `cheat-terminal`. To deploy again or from scratch:
+The site is already deployed: https://web-cheat-terminal.erffanhub.workers.dev — the D1 database is called `cheat-terminal`. To deploy again or from scratch:
 
 ```sh
 npx wrangler login
