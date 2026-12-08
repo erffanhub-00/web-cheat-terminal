@@ -11,4 +11,4 @@ jobs:
       node-version: '24'
       gate: npm test
       d1-database: cheat-terminal
-      secrets: inherit
+    secrets: inherit
