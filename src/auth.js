@@ -8,11 +8,11 @@
 // that well-known dev password is in use, and /api/admin/me reports
 // devPassword: true. Never commit a real password.
 //
-// The session cookie is HMAC-signed with the password itself as the key, so
-// changing the password invalidates every existing session. All comparisons
+// The session cookie is HMAC-signed with an HKDF-derived key, so changing
+// the password invalidates every existing session. All comparisons
 // are timing-safe (SHA-256 + constant-time byte compare).
 
-const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // 7 days
+const SESSION_MAX_AGE = 24 * 60 * 60; // 24 hours
 export const DEV_PASSWORD = 'admin123';
 
 export function adminPassword(env) {
@@ -21,6 +21,21 @@ export function adminPassword(env) {
 
 export function isDevPassword(env) {
   return env.ADMIN_PASSWORD === DEV_PASSWORD;
+}
+
+function isLocalHost(hostname) {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
+}
+
+// Fail closed: the published dev password and short secrets are only
+// accepted on localhost. Production needs a >=16 character secret.
+export function adminLoginAllowed(env, requestUrl) {
+  const password = adminPassword(env);
+  if (!password) return false;
+  let hostname = '';
+  try { hostname = new URL(requestUrl).hostname; } catch { return false; }
+  if (isLocalHost(hostname)) return true;
+  return password !== DEV_PASSWORD && password.length >= 16;
 }
 
 const encoder = new TextEncoder();
@@ -58,7 +73,13 @@ function fromBase64Url(text) {
 }
 
 async function sign(payload, password) {
-  const key = await crypto.subtle.importKey('raw', encoder.encode(password), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  // Key separation: derive the session HMAC key via HKDF so a leaked
+  // cookie cannot be used to verify password guesses directly.
+  const baseKey = await crypto.subtle.importKey('raw', encoder.encode(password), 'HKDF', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'HKDF', hash: 'SHA-256', salt: encoder.encode('web-cheat-terminal-session-v1'), info: encoder.encode('admin-session') },
+    baseKey, 256);
+  const key = await crypto.subtle.importKey('raw', bits, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(payload));
   return toBase64Url(new Uint8Array(signature));
 }
@@ -72,8 +93,10 @@ export async function createSessionCookie(password, requestUrl) {
   return `admin_session=${value}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_MAX_AGE}${secure}`;
 }
 
-export function clearSessionCookie() {
-  return 'admin_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0';
+export function clearSessionCookie(requestUrl) {
+  let secure = '';
+  try { if (new URL(requestUrl).protocol === 'https:') secure = '; Secure'; } catch {}
+  return `admin_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure}`;
 }
 
 export async function verifySessionCookie(cookieHeader, password) {

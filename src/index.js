@@ -30,6 +30,7 @@ import {
 } from './db.js';
 import {
   adminPassword,
+  adminLoginAllowed,
   isDevPassword,
   checkPassword,
   createSessionCookie,
@@ -38,20 +39,61 @@ import {
 } from './auth.js';
 import { serveEmbedded } from './frontend-embedded.js';
 
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'X-Frame-Options': 'DENY',
+  'Content-Security-Policy': "default-src 'self'; frame-ancestors 'none'; base-uri 'self'",
+};
+
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers },
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...SECURITY_HEADERS,
+      ...headers,
+    },
   });
+}
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+    if (!headers.has(k)) headers.set(k, v);
+  }
+  return new Response(response.body, { status: response.status, headers });
+}
+
+// Per-IP login throttle (isolate-local; pair with a Cloudflare rate
+// limiting rule for global enforcement). 5 failures -> 15 min lockout.
+const loginFailures = new Map();
+function loginLocked(ip) {
+  const rec = loginFailures.get(ip);
+  return rec && rec.lockedUntil > Date.now();
+}
+function recordLoginFailure(ip) {
+  const now = Date.now();
+  const rec = loginFailures.get(ip) || { count: 0, lockedUntil: 0 };
+  rec.count += 1;
+  if (rec.count >= 5) { rec.lockedUntil = now + 15 * 60 * 1000; rec.count = 0; }
+  loginFailures.set(ip, rec);
+  if (loginFailures.size > 10000) loginFailures.clear();
 }
 
 function error(message, status = 400) {
   return json({ error: message }, status);
 }
 
+const MAX_JSON_BYTES = 2 * 1024 * 1024;
 async function readJson(request) {
+  const declared = Number(request.headers.get('Content-Length') || 0);
+  if (declared > MAX_JSON_BYTES) return null;
   try {
-    const data = await request.json();
+    const text = await request.text();
+    if (text.length > MAX_JSON_BYTES) return null;
+    const data = JSON.parse(text);
     return data && typeof data === 'object' ? data : null;
   } catch {
     return null;
@@ -98,11 +140,21 @@ async function handleApi(request, env, url) {
     return json({ entry });
   }
 
+  // CSRF: admin mutations must be same-origin when Origin is present.
+  if (parts[0] === 'api' && parts[1] === 'admin' && method !== 'GET') {
+    const origin = request.headers.get('Origin');
+    if (origin && origin !== url.origin) return error('cross-origin request rejected', 403);
+  }
+
   // --- Admin auth ---
   if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'login' && method === 'POST') {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (loginLocked(ip)) return error('too many failed logins; try again later', 429);
+    if (!adminLoginAllowed(env, url.href)) return error('admin login is disabled', 401);
     const body = await readJson(request);
     const ok = body && (await checkPassword(body.password, adminPassword(env)));
-    if (!ok) return error('wrong password', 401);
+    if (!ok) { recordLoginFailure(ip); return error('wrong password', 401); }
+    loginFailures.delete(ip);
     const cookie = await createSessionCookie(adminPassword(env), url.href);
     return json({ ok: true, devPassword: isDevPassword(env) }, 200, { 'Set-Cookie': cookie });
   }
@@ -114,7 +166,7 @@ async function handleApi(request, env, url) {
   }
 
   if (parts[0] === 'api' && parts[1] === 'admin' && parts[2] === 'logout' && method === 'POST') {
-    return json({ ok: true }, 200, { 'Set-Cookie': clearSessionCookie() });
+    return json({ ok: true }, 200, { 'Set-Cookie': clearSessionCookie(url.href) });
   }
 
   // --- Admin: import / export ---
@@ -259,15 +311,15 @@ export default {
     // embedded in src/frontend-embedded.js is served instead.
     if (env.ASSETS) {
       const response = await env.ASSETS.fetch(request);
-      if (response.status !== 404 || url.pathname.startsWith('/api/')) return response;
+      if (response.status !== 404 || url.pathname.startsWith('/api/')) return withSecurityHeaders(response);
       // Unknown page -> the app shell handles client-side routing.
-      if (url.pathname === '/admin') return env.ASSETS.fetch(new Request(new URL('/admin.html', url), request));
-      return env.ASSETS.fetch(new Request(new URL('/index.html', url), request));
+      if (url.pathname === '/admin') return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/admin.html', url), request)));
+      return withSecurityHeaders(await env.ASSETS.fetch(new Request(new URL('/index.html', url), request)));
     }
     if (!url.pathname.startsWith('/api/')) {
       const embedded = serveEmbedded(url.pathname);
-      if (embedded) return embedded;
-      return serveEmbedded('/index.html');
+      if (embedded) return withSecurityHeaders(embedded);
+      return withSecurityHeaders(serveEmbedded('/index.html'));
     }
     return new Response('Not found', { status: 404 });
   },

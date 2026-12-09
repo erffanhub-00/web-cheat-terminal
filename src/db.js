@@ -131,7 +131,7 @@ export async function searchEntries(db, params) {
     .filter((n) => Number.isInteger(n) && n > 0)
     .slice(0, 200);
   const limit = Math.min(Math.max(Number(params.limit) || 100, 1), 500);
-  const offset = Math.max(Number(params.offset) || 0, 0);
+  const offset = Math.min(Math.max(Number(params.offset) || 0, 0), 10000);
 
   const where = [];
   const args = [];

@@ -90,3 +90,11 @@ test('clearSessionCookie expires the cookie', () => {
   assert.match(clearSessionCookie(), /Max-Age=0/);
   assert.match(clearSessionCookie(), /HttpOnly/);
 });
+
+import { adminLoginAllowed } from '../src/auth.js';
+test('dev/short password rejected off localhost, strong accepted', () => {
+  assert.equal(adminLoginAllowed({ ADMIN_PASSWORD: DEV_PASSWORD }, 'https://example.com/'), false);
+  assert.equal(adminLoginAllowed({ ADMIN_PASSWORD: 'short' }, 'https://example.com/'), false);
+  assert.equal(adminLoginAllowed({ ADMIN_PASSWORD: 'a-very-long-password' }, 'https://example.com/'), true);
+  assert.equal(adminLoginAllowed({ ADMIN_PASSWORD: DEV_PASSWORD }, 'http://localhost:8787/'), true);
+});

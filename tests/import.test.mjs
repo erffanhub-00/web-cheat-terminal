@@ -12,7 +12,7 @@ async function setup() {
   const db = createTestDb();
   loadSchema(db);
   await seedTestData(db);
-  return { DB: db, ADMIN_PASSWORD: 'secret123' };
+  return { DB: db, ADMIN_PASSWORD: 'secret123-long-password' };
 }
 
 async function call(env, path, options = {}) {
@@ -32,7 +32,7 @@ async function login(env) {
   const { headers } = await call(env, '/api/admin/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: 'secret123' }),
+    body: JSON.stringify({ password: 'secret123-long-password' }),
   });
   return headers.get('Set-Cookie');
 }
@@ -277,7 +277,7 @@ test('analyze does a constant number of queries regardless of file size', async 
   await seedTestData(db);
   let prepares = 0;
   const counting = { ...db, prepare(sql) { prepares += 1; return db.prepare(sql); } };
-  const env = { DB: counting, ADMIN_PASSWORD: 'secret123' };
+  const env = { DB: counting, ADMIN_PASSWORD: 'secret123-long-password' };
   const cookie = await login(env);
   const makeFile = (n) => ({
     entries: Array.from({ length: n }, (_, i) => ({
@@ -312,7 +312,7 @@ test('apply writes in batches of at most 500 statements', async () => {
     ...db,
     batch: async (stmts) => { batches.push(stmts.length); return db.batch(stmts); },
   };
-  const env = { DB: counting, ADMIN_PASSWORD: 'secret123' };
+  const env = { DB: counting, ADMIN_PASSWORD: 'secret123-long-password' };
   const cookie = await login(env);
   const file = {
     entries: Array.from({ length: 1200 }, (_, i) => ({

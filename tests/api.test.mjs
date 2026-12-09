@@ -8,7 +8,7 @@ import { createTestDb, loadSchema, seedTestData } from './db-adapter.mjs';
 function makeEnv() {
   const db = createTestDb();
   loadSchema(db);
-  return { DB: db, ADMIN_PASSWORD: 'secret123' };
+  return { DB: db, ADMIN_PASSWORD: 'secret123-long-password' };
 }
 
 async function setup() {
@@ -34,7 +34,7 @@ async function login(env) {
   const { headers } = await call(env, '/api/admin/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: 'secret123' }),
+    body: JSON.stringify({ password: 'secret123-long-password' }),
   });
   return headers.get('Set-Cookie');
 }
@@ -139,7 +139,7 @@ test('admin login rejects a wrong password and accepts the right one', async () 
   const right = await call(env, '/api/admin/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: 'secret123' }),
+    body: JSON.stringify({ password: 'secret123-long-password' }),
   });
   assert.equal(right.status, 200);
   assert.equal(right.body.ok, true);
@@ -361,4 +361,30 @@ test('logout clears the session cookie', async () => {
   });
   assert.equal(status, 200);
   assert.match(headers.get('Set-Cookie'), /Max-Age=0/);
+});
+
+test('cross-origin admin mutation is rejected; security headers present', async () => {
+  const env = await setup();
+  const cookie = await login(env);
+  const res = await call(env, '/api/admin/logout', {
+    method: 'POST',
+    headers: { Cookie: cookie, Origin: 'https://evil.example' },
+  });
+  assert.equal(res.status, 403);
+  const pub = await call(env, '/api/categories');
+  assert.equal(pub.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(pub.headers.get('Cache-Control'), 'no-store');
+});
+
+test('login locks out after repeated failures', async () => {
+  const env = await setup();
+  let last;
+  for (let i = 0; i < 6; i++) {
+    last = await call(env, '/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.9' },
+      body: JSON.stringify({ password: 'wrong-password' }),
+    });
+  }
+  assert.equal(last.status, 429);
 });

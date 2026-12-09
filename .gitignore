@@ -7,3 +7,14 @@ scripts/seed.sql
 *.db-shm
 *.db-wal
 .DS_Store
+
+# Secrets / local files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+*.p12
+credentials*.json
+*.log
