@@ -60,11 +60,7 @@ npx wrangler secret put ADMIN_PASSWORD
 npx wrangler deploy
 ```
 
-سایت روی `https://web-cheat-terminal.<your-subdomain>.workers.dev` بالا میاد. رمز ادمین رو با این دستور ست می‌کنی:
-
-```sh
-npx wrangler secret put ADMIN_PASSWORD
-```
+سایت روی `https://web-cheat-terminal.<your-subdomain>.workers.dev` بالا میاد.
 
 بعد از وارد کردن رمز، اون رمز هم برای ورود به پنل ادمینه، هم کلید امضای نشست‌ها — عوض کردنش همه نشست‌های قبلی رو باطل می‌کنه.
 
@@ -101,7 +97,6 @@ MIT — فایل [LICENSE](LICENSE) را ببینید.
 ---
 
 ## Me
-
 [![Telegram](https://img.shields.io/badge/Telegram-erffan__hub-blue?style=for-the-badge&logo=telegram)](https://t.me/erffan_hub)
 [![Twitter](https://img.shields.io/badge/Twitter-@Erffanhub__00-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/Erffanhub_00)
 [![Gist](https://img.shields.io/badge/Gist-Profile-000000?style=for-the-badge&logo=github)](https://gist.github.com/erffanhub-00)

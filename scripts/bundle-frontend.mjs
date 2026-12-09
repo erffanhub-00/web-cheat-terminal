@@ -2,8 +2,10 @@
 // Worker can serve it even without the ASSETS binding — that is how the
 // single-file Cloudflare API deploy works. Wrangler deploys keep using the
 // ASSETS binding and ignore this file.
-// Usage: node scripts/bundle-frontend.mjs   (also: npm run bundle:frontend)
-import { readFileSync, writeFileSync } from 'node:fs';
+// Usage: node scripts/bundle-frontend.mjs           (also: npm run bundle:frontend)
+//        node scripts/bundle-frontend.mjs --check   (also: npm run check:frontend)
+// --check writes nothing; it fails when src/frontend-embedded.js is stale.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,5 +40,15 @@ export function serveEmbedded(pathname) {
   return new Response(file.body, { status: 200, headers: { 'Content-Type': file.type } });
 }
 `;
-writeFileSync(path.join(root, 'src', 'frontend-embedded.js'), out);
-console.log(`bundled ${Object.keys(files).length} frontend files into src/frontend-embedded.js`);
+const target = path.join(root, 'src', 'frontend-embedded.js');
+if (process.argv.includes('--check')) {
+  const current = existsSync(target) ? readFileSync(target, 'utf8') : '';
+  if (current !== out) {
+    console.error('src/frontend-embedded.js is stale. Run: npm run bundle:frontend');
+    process.exit(1);
+  }
+  console.log('src/frontend-embedded.js is up to date');
+} else {
+  writeFileSync(target, out);
+  console.log(`bundled ${Object.keys(files).length} frontend files into src/frontend-embedded.js`);
+}
