@@ -321,9 +321,12 @@ test('embedded frontend serves pages without an ASSETS binding', async () => {
   assert.equal(home.status, 200);
   assert.match(home.body, /cheat-terminal/);
   assert.match(home.body, /id="search"/);
-  // The public site has no visible link to the admin panel — the owner
-  // types /admin in the address bar. The route itself still works.
-  assert.doesNotMatch(home.body, /href="\/admin"/);
+  // The topbar Admin button links to /admin; the contact socials are there too.
+  assert.match(home.body, /<a class="admin-btn" href="\/admin">Admin<\/a>/);
+  assert.match(home.body, /href="https:\/\/t\.me\/erffan_hub"/);
+  assert.match(home.body, /href="https:\/\/x\.com\/Erffanhub_00"/);
+  assert.match(home.body, /href="https:\/\/github\.com\/erffanhub-00"/);
+  assert.doesNotMatch(home.body, /class="github"/);
   const admin = await call(env, '/admin');
   assert.equal(admin.status, 200);
   assert.match(admin.body, /Admin login/);

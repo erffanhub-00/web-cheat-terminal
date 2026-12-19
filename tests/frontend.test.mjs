@@ -206,8 +206,16 @@ test('history: bad stored data is ignored', async () => {
   assert.equal(app.run('JSON.stringify(loadHistory())'), JSON.stringify([{ id: 3, command: 'grep -r' }]));
 });
 
-test('public page has no link to /admin; admin page has the login', () => {
-  assert.ok(!indexHtml.includes('href="/admin"'), 'admin link must not appear on the public site');
+test('public page has an Admin button and contact socials; admin page has the login', () => {
+  // Topbar: Admin button links to /admin; the old GitHub button is gone.
+  assert.match(indexHtml, /<a class="admin-btn" href="\/admin">Admin<\/a>/);
+  assert.ok(!indexHtml.includes('class="github"'), 'topbar GitHub button must be gone');
+  assert.ok(!indexHtml.includes('github.com/erffanhub-00/web-cheat-terminal'), 'topbar repo link must be gone');
+  // Contact: Telegram, X and GitHub with exact URLs, opening in a new tab.
+  for (const url of ['https://t.me/erffan_hub', 'https://x.com/Erffanhub_00', 'https://github.com/erffanhub-00']) {
+    assert.ok(indexHtml.includes(`href="${url}" target="_blank" rel="noopener"`), `contact link missing: ${url}`);
+  }
+  assert.match(indexHtml, />CONTACT</);
   assert.match(indexHtml, /Less searching/);
   assert.match(indexHtml, />Categories</);
   assert.match(adminHtml, /Admin login/);

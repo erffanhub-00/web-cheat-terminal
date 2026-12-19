@@ -17,7 +17,7 @@ The web version of cheat-terminal — search your cheat sheets from the browser,
 
 ## Admin panel
 
-Content management belongs only to the site owner, from the `/admin` page with a password — type the address in the browser, there is no link to it anywhere on the site:
+Content management belongs only to the site owner, from the `/admin` page with a password — the **Admin** button in the top bar leads there:
 
 - Add, edit and delete commands (command, title, description, category, tags, example, usefulness level)
 - Add, edit and delete categories (deleting a category that has commands first requires moving or deleting its commands)

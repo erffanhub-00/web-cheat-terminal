@@ -55,10 +55,14 @@ echo "ok   - dev server up on $PORT"
 echo "== pages =="
 check "home page loads" curl -fsS "$BASE/" -o /dev/null
 check "home page has the app" bash -c "curl -fsS $BASE/ | grep -q cheat-terminal"
-check "home page has no link to /admin" python3 -c "
+check "home page has Admin button + contact links" python3 -c "
 import urllib.request
 html = urllib.request.urlopen('$BASE/').read().decode()
-assert 'href=\"/admin\"' not in html, 'admin link still present on the public site'
+assert 'href=\"/admin\"' in html, 'Admin button missing from the public site'
+assert 'class=\"github\"' not in html, 'topbar GitHub button still present'
+assert 'github.com/erffanhub-00/web-cheat-terminal' not in html, 'topbar repo link still present'
+for url in ['https://t.me/erffan_hub', 'https://x.com/Erffanhub_00', 'https://github.com/erffanhub-00']:
+    assert 'href=\"' + url + '\" target=\"_blank\" rel=\"noopener\"' in html, 'contact link missing: ' + url
 "
 check "admin page loads" curl -fsS "$BASE/admin" -o /dev/null
 check "admin page has the login" bash -c "curl -fsS $BASE/admin | grep -q 'Admin login'"
