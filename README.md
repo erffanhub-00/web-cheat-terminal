@@ -8,6 +8,7 @@ The web version of cheat-terminal — search your cheat sheets from the browser,
 
 - **Live search** while you type — in the command, title, description and tags. The best result comes first: the command that is exactly what you typed, then commands starting with it, then the rest.
 - **A full browser**: category sidebar with live counts, results list, and a detail pane that teaches you the command — what it does, an example (if it has one), and its tags.
+- **A calm, dark interface**: an overview with category cards, essential commands and quick access; favorites and history live in the sidebar. Same live search underneath.
 - **Copy** any command with one click.
 - **Usefulness filter**: Essential, Common or Advanced — every command has a grade.
 - **Favorites**: star the commands you use a lot; saved only in your own browser.

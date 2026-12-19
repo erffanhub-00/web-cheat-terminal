@@ -62,6 +62,9 @@ assert 'href=\"/admin\"' not in html, 'admin link still present on the public si
 "
 check "admin page loads" curl -fsS "$BASE/admin" -o /dev/null
 check "admin page has the login" bash -c "curl -fsS $BASE/admin | grep -q 'Admin login'"
+check "home page has the new look (hero + categories)" bash -c "curl -fsS $BASE/ | grep -q 'Less searching' && curl -fsS $BASE/ | grep -q 'Explore categories'"
+check "styles.css has the concept design tokens" bash -c "curl -fsS $BASE/styles.css | grep -q 'accent: #a78bfa' && curl -fsS $BASE/styles.css | grep -q 'Manrope'"
+check "admin page has the new brand" bash -c "curl -fsS $BASE/admin | grep -q 'ADMIN PANEL'"
 check "app.js served" curl -fsS "$BASE/app.js" -o /dev/null
 check "styles.css served" curl -fsS "$BASE/styles.css" -o /dev/null
 check "app.js has valid syntax" node --check public/app.js

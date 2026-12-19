@@ -3,20 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin — cheat-terminal</title>
+<title>Admin — Web Cheat Terminal</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/admin.css">
 </head>
 <body>
-<header class="topbar">
+<header class="topbar admin-topbar">
   <div class="brand">
-    <span class="brand-mark">&gt;_</span>
-    <span class="brand-name">cheat-terminal</span>
-    <span class="brand-tag">admin</span>
+    <div class="logo">W/</div>
+    <div>
+      <div class="brand-name">WEB<span>CHEAT</span></div>
+      <div class="brand-sub">ADMIN PANEL</div>
+    </div>
   </div>
-  <a class="admin-link" href="/">← Back to the site</a>
-  <button id="logout-btn" class="logout-btn hidden">Log out</button>
+  <div class="top-actions">
+    <a class="github" href="/">← Back to the site</a>
+    <button id="logout-btn" class="logout-btn hidden" type="button">Log out</button>
+  </div>
 </header>
 
 <main class="admin-main">
@@ -25,7 +29,8 @@
     Set a real password with <code>wrangler secret put ADMIN_PASSWORD</code> before sharing this site.
   </div>
 
-  <section id="login-view" class="card">
+  <section id="login-view" class="card login-card">
+    <div class="eyebrow">OWNER ONLY</div>
     <h1>Admin login</h1>
     <p class="dim">Only the owner can manage commands. Visitors never see this page's controls.</p>
     <form id="login-form">
@@ -38,15 +43,15 @@
   </section>
 
   <section id="manage-view" class="hidden">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="entries">Entries</button>
-      <button class="tab-btn" data-tab="categories">Categories</button>
-      <button class="tab-btn" data-tab="import">Import / Export</button>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" data-tab="entries">Entries</button>
+      <button class="tab-btn" type="button" data-tab="categories">Categories</button>
+      <button class="tab-btn" type="button" data-tab="import">Import / Export</button>
     </div>
 
     <div id="tab-entries" class="tab-panel">
       <div class="toolbar">
-        <input id="entry-search" type="search" placeholder="Search entries…" autocomplete="off">
+        <input id="entry-search" type="search" placeholder="Search entries…" autocomplete="off" aria-label="Search entries">
         <select id="filter-category" aria-label="Filter by category"></select>
         <select id="filter-level" aria-label="Filter by usefulness">
           <option value="0">All levels</option>
@@ -54,7 +59,7 @@
           <option value="2">Common</option>
           <option value="3">Advanced</option>
         </select>
-        <button id="new-entry-btn" class="primary-btn">+ New entry</button>
+        <button id="new-entry-btn" class="primary-btn" type="button">+ New entry</button>
       </div>
 
       <form id="entry-form" class="card form-card hidden">
@@ -95,7 +100,7 @@
         <tbody id="entry-rows"></tbody>
       </table>
       </div>
-      <button id="show-more-btn" class="ghost-btn show-more-btn hidden">Show more</button>
+      <button id="show-more-btn" class="ghost-btn show-more-btn hidden" type="button">Show more</button>
     </div>
 
     <div id="tab-categories" class="tab-panel hidden">
@@ -120,7 +125,7 @@
       <div class="card">
         <h2>Export</h2>
         <p class="dim">Download everything as one JSON file — the same seed format the site and the terminal app use. Edit it and import it back.</p>
-        <button id="export-btn" class="primary-btn">Download entries (.json)</button>
+        <button id="export-btn" class="primary-btn" type="button">Download entries (.json)</button>
       </div>
       <div class="card">
         <h2>Import</h2>
@@ -132,15 +137,15 @@
           <span id="import-file-name" class="dim"></span>
         </div>
         <div class="form-actions">
-          <button id="import-preview-btn" class="primary-btn" disabled>Preview import</button>
+          <button id="import-preview-btn" class="primary-btn" type="button" disabled>Preview import</button>
         </div>
         <div id="import-preview" class="hidden">
           <div id="import-summary" class="import-summary"></div>
           <div id="import-samples" class="dim"></div>
           <div id="import-errors" class="error"></div>
           <div class="form-actions">
-            <button id="import-confirm-btn" class="primary-btn" disabled>Import</button>
-            <button id="import-cancel-btn" class="ghost-btn">Cancel</button>
+            <button id="import-confirm-btn" class="primary-btn" type="button" disabled>Import</button>
+            <button id="import-cancel-btn" class="ghost-btn" type="button">Cancel</button>
           </div>
         </div>
         <p id="import-result" class="dim"></p>
