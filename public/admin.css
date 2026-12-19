@@ -3,21 +3,21 @@
    management components). */
 
 .admin-topbar .brand { padding: 0; }
-.admin-main { max-width: 1080px; margin: 0 auto; padding: 36px 42px 70px; position: relative; z-index: 1; }
+.admin-main { max-width: 1080px; margin: 0 auto; padding: 40px 42px 76px; position: relative; z-index: 1; }
 .hidden { display: none !important; }
 
 .card {
   background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 22px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 24px;
   margin-bottom: 18px;
 }
-.card h1 { font-size: 26px; letter-spacing: -1px; margin: 12px 0 8px; }
-.card h2 { font-size: 16px; letter-spacing: -.3px; margin: 0 0 14px; }
+.card h1 { font-size: 27px; letter-spacing: -1px; margin: 0 0 20px; }
+.card h2 { font-size: 17px; letter-spacing: -.3px; margin: 0 0 14px; }
 .login-card { max-width: 440px; margin: 48px auto 0; }
-.dim { color: var(--muted); font-size: 13.5px; line-height: 1.7; }
-.error { color: var(--danger); font-size: 13.5px; }
+.dim { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.error { color: var(--danger); font-size: 14px; }
 code { font-family: var(--mono); font-size: .92em; color: #c9baff; }
 
 .dev-warning {
@@ -27,8 +27,8 @@ code { font-family: var(--mono); font-size: .92em; color: #c9baff; }
   border-radius: 11px;
   padding: 13px 16px;
   margin-bottom: 18px;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.65;
 }
 
 .logout-btn {
@@ -36,15 +36,15 @@ code { font-family: var(--mono); font-size: .92em; color: #c9baff; }
   border: 1px solid var(--line);
   color: var(--soft);
   border-radius: 7px;
-  padding: 8px 12px;
-  font-size: 12.5px;
+  padding: 9px 13px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 .logout-btn:hover { border-color: #3a3d4a; color: #eee; }
 
-label { display: block; margin-bottom: 13px; font-size: 13px; font-weight: 500; color: var(--soft); }
+label { display: block; margin-bottom: 15px; font-size: 14px; font-weight: 500; color: var(--soft); }
 label input, label select, label textarea {
   display: block;
   width: 100%;
@@ -53,9 +53,9 @@ label input, label select, label textarea {
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
 }
 label input:focus, label select:focus, label textarea:focus { border-color: #65568d; outline: none; }
 label textarea { resize: vertical; line-height: 1.6; }
@@ -65,8 +65,8 @@ label textarea { resize: vertical; line-height: 1.6; }
   color: #17122b;
   border: 0;
   border-radius: 8px;
-  padding: 10px 18px;
-  font-size: 13.5px;
+  padding: 11px 18px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -78,8 +78,8 @@ label textarea { resize: vertical; line-height: 1.6; }
   border: 1px solid var(--line);
   color: var(--soft);
   border-radius: 8px;
-  padding: 9px 16px;
-  font-size: 13.5px;
+  padding: 10px 16px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -98,10 +98,10 @@ label textarea { resize: vertical; line-height: 1.6; }
 .tab-btn {
   background: none;
   border: 0;
-  color: #9a9daa;
+  color: #b7bac5;
   border-radius: 7px;
-  padding: 8px 16px;
-  font-size: 13px;
+  padding: 9px 16px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -116,9 +116,9 @@ label textarea { resize: vertical; line-height: 1.6; }
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
 }
 .toolbar input:focus { border-color: #65568d; outline: none; }
 .toolbar select {
@@ -128,14 +128,14 @@ label textarea { resize: vertical; line-height: 1.6; }
   border-radius: 8px;
   padding: 10px;
   font: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 .toolbar select:focus { border-color: #65568d; outline: none; }
 
 .table-scroll {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: 11px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
   background: var(--panel);
   scrollbar-width: thin;
   scrollbar-color: #2c2f3a transparent;
@@ -143,32 +143,32 @@ label textarea { resize: vertical; line-height: 1.6; }
 .admin-table { width: 100%; border-collapse: collapse; }
 .admin-table th, .admin-table td {
   text-align: left;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--line-soft);
   white-space: nowrap;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--soft);
 }
 .admin-table tbody tr:hover { background: #13151b; }
 .admin-table tbody tr:last-child td { border-bottom: 0; }
 .admin-table td:first-child { max-width: 340px; overflow: hidden; text-overflow: ellipsis; }
-.admin-table td.desc-cell { max-width: 300px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 13px; }
+.admin-table td.desc-cell { max-width: 300px; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: 13.5px; }
 .admin-table th {
-  color: #666a77;
-  font: 10px var(--mono);
+  color: #9a9eac;
+  font: 11px var(--mono);
   letter-spacing: 1.2px;
   text-transform: uppercase;
   border-bottom: 1px solid var(--line);
 }
-.admin-table td code { font-size: 12.5px; color: #d9ceff; }
+.admin-table td code { font-size: 13px; color: #d9ceff; }
 
 .row-btn {
   background: none;
   border: 1px solid var(--line);
   color: var(--soft);
   border-radius: 6px;
-  padding: 5px 11px;
-  font-size: 12.5px;
+  padding: 6px 11px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   margin-right: 6px;
@@ -181,8 +181,7 @@ label textarea { resize: vertical; line-height: 1.6; }
 .form-actions { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
 .field-row { display: flex; gap: 8px; }
 .field-row select { flex: 1; min-width: 0; }
-.small-btn { padding: 6px 12px; font-size: 12.5px; white-space: nowrap; align-self: center; }
-.form-hint { display: block; color: #666a77; font-size: 12px; margin-top: 5px; font-weight: 400; }
+.small-btn { padding: 7px 12px; font-size: 13px; white-space: nowrap; align-self: center; }
 .show-more-btn { display: block; margin: 16px auto 0; }
 
 .import-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
@@ -193,13 +192,13 @@ label textarea { resize: vertical; line-height: 1.6; }
   color: var(--soft);
   border-radius: 8px;
   padding: 10px 16px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   margin: 0;
 }
 .file-btn:hover { border-color: #65568d; color: #d9ceff; }
-.import-summary { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 8px; font-size: 13.5px; color: var(--soft); }
+.import-summary { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 8px; font-size: 14px; color: var(--soft); }
 .import-summary strong { font-size: 16px; color: var(--text); }
 #import-errors ul { margin: 8px 0; padding-left: 20px; }
 #import-result { margin-top: 12px; }

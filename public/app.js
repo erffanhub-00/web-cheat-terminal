@@ -8,13 +8,13 @@ const LEVEL_DOT = { 1: 'dot-essential', 2: 'dot-common', 3: 'dot-advanced' };
 const FAVORITES_KEY = 'ct-favorites';
 const HISTORY_KEY = 'ct-history';
 const HISTORY_MAX = 10;
-// Card/nav glyphs and subtitles for the known categories. Categories the
-// admin adds later still render, with a neutral glyph.
+// Card/nav glyphs for the known categories. Categories the admin adds
+// later still render, with a neutral glyph.
 const CATEGORY_META = {
-  linux: { icon: '$_', sub: 'Shell commands, system tools' },
-  powershell: { icon: '>_', sub: 'Windows shell, automation' },
-  git: { icon: '⑂', sub: 'Version control workflows' },
-  docker: { icon: '▦', sub: 'Containers, images, compose' },
+  linux: { icon: '$_' },
+  powershell: { icon: '>_' },
+  git: { icon: '⑂' },
+  docker: { icon: '▦' },
 };
 
 const searchInput = document.getElementById('search');
@@ -29,7 +29,6 @@ const listEl = document.getElementById('list');
 const statusEl = document.getElementById('status');
 const browseTitleEl = document.getElementById('browse-title');
 const detailEl = document.getElementById('detail');
-const countNoteEl = document.getElementById('count-note');
 const favCountEl = document.getElementById('fav-count');
 const crumbEl = document.getElementById('crumb-current');
 const heroEl = document.getElementById('hero');
@@ -115,7 +114,7 @@ async function copyText(text) {
   showToast('Copied ✓');
 }
 
-function flashCopied(button, label = 'COPIED') {
+function flashCopied(button, label = 'Copied') {
   if (!button) return;
   const original = button.textContent;
   button.textContent = label;
@@ -138,7 +137,7 @@ function categoryTitle(name) {
 }
 
 function categoryMeta(name) {
-  return CATEGORY_META[name] || { icon: '◇', sub: 'Commands and notes' };
+  return CATEGORY_META[name] || { icon: '◇' };
 }
 
 function updateFavCount() {
@@ -245,9 +244,8 @@ function renderCategoryCards() {
     .map((c) => {
       const meta = categoryMeta(c.name);
       return `<button class="cat" type="button" data-cat-card="${escapeHtml(c.name)}">
-        <span class="cat-top"><span class="cat-icon">${escapeHtml(meta.icon)}</span><span class="cat-count">${c.count} ITEMS</span></span>
+        <span class="cat-top"><span class="cat-icon">${escapeHtml(meta.icon)}</span><span class="cat-count">${c.count}</span></span>
         <h3>${escapeHtml(c.title)}</h3>
-        <p>${escapeHtml(meta.sub)}</p>
       </button>`;
     })
     .join('');
@@ -307,7 +305,7 @@ async function loadEssential() {
             (e) => `<article class="snippet" data-open="${e.id}">
               <div class="snip-meta"><span class="tag">${escapeHtml(categoryTitle(e.category))}</span> ${LEVEL_NAMES[e.level] || 'Common'}</div>
               <h4>${escapeHtml(e.title || e.command)}</h4>
-              <div class="code"><span class="code-text">${escapeHtml(e.command)}</span><button class="copy" type="button" data-copy-id="${e.id}">COPY</button></div>
+              <div class="code"><span class="code-text">${escapeHtml(e.command)}</span><button class="copy" type="button" data-copy-id="${e.id}">Copy</button></div>
             </article>`,
           )
           .join('')
@@ -318,7 +316,7 @@ async function loadEssential() {
           .map(
             (e) => `<button class="quick" type="button" data-open="${e.id}">
               <span class="quick-cmd">${escapeHtml(e.command)}</span>
-              <small>${escapeHtml(categoryTitle(e.category))} <span class="arrow">↗</span></small>
+              <small>${escapeHtml(categoryTitle(e.category))}</small>
             </button>`,
           )
           .join('')
@@ -348,7 +346,7 @@ async function loadEntries() {
     const response = await fetch('/api/entries?' + params.toString());
     data = await response.json();
   } catch {
-    statusEl.textContent = 'Could not reach the server. Is the Worker running?';
+    statusEl.textContent = 'Could not reach the server.';
     listEl.innerHTML = '';
     return;
   }
@@ -365,8 +363,8 @@ function renderList(entries, total) {
   if (total === 0) {
     statusEl.textContent =
       activeCategory === 'favorites' && !q
-        ? 'No favorites yet — star a command to pin it here.'
-        : 'No commands match. Try another search.';
+        ? 'No favorites yet.'
+        : 'No matches.';
   } else {
     statusEl.textContent = `${total} command${total === 1 ? '' : 's'}${q ? ` matching “${q}”` : ''}`;
   }
@@ -389,7 +387,7 @@ function renderDetail(entry) {
   detailEntry = entry;
   if (!entry) {
     detailEl.innerHTML =
-      '<div class="detail-empty">Pick a command to see it in full — what it does, an example, and the copy button live here.</div>';
+      '<div class="detail-empty">Select a command.</div>';
     return;
   }
   const tags = (entry.tags || '')
@@ -402,9 +400,8 @@ function renderDetail(entry) {
     <div class="detail-chips">
       <span class="tag">${escapeHtml(categoryTitle(entry.category))}</span>
       <span class="chip"><span class="dot ${LEVEL_DOT[entry.level] || 'dot-common'}"></span>${LEVEL_NAMES[entry.level] || 'Common'}</span>
-      <span class="detail-id">#${entry.id}</span>
     </div>
-    <div class="code"><span class="code-text">${escapeHtml(entry.command)}</span><button class="copy" type="button" data-action="copy">COPY</button></div>
+    <div class="code"><span class="code-text">${escapeHtml(entry.command)}</span><button class="copy" type="button" data-action="copy">Copy</button></div>
     <div class="desc-block">
       <div class="section-label">What it does</div>
       ${desc ? `<p class="desc">${escapeHtml(desc)}</p>` : '<p class="desc desc-empty">No description yet.</p>'}
@@ -434,7 +431,7 @@ async function openEntry(id) {
     entry = null;
   }
   if (!entry) {
-    showToast('Could not load the details.');
+    showToast('Could not load details.');
     return;
   }
   if (currentView !== 'browse') {
@@ -548,7 +545,7 @@ document.addEventListener('click', (event) => {
       saveHistory(history);
       renderHistory();
       copyText(detailEntry.command);
-      flashCopied(action, action.classList.contains('copy-btn') ? 'Copied ✓' : 'COPIED');
+      flashCopied(action, action.classList.contains('copy-btn') ? 'Copied ✓' : 'Copied');
     } else if (action.dataset.action === 'fav') {
       toggleFavorite(detailEntry.id);
       renderDetail(detailEntry);
@@ -602,11 +599,9 @@ async function init() {
     const data = await response.json();
     categories = data.categories || [];
   } catch {
-    statusEl.textContent = 'Could not reach the server. Is the Worker running?';
+    statusEl.textContent = 'Could not reach the server.';
     return;
   }
-  const total = categories.reduce((sum, c) => sum + c.count, 0);
-  countNoteEl.textContent = `${total} commands · ${categories.length} categories — a compact reference space for everyday development.`;
   renderNav();
   renderCategoryCards();
   loadEssential();

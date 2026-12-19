@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Cheat Terminal — Less searching. More building.</title>
+<title>Web Cheat Terminal</title>
 <meta name="description" content="cheat-terminal on the web: search Linux, PowerShell, Docker and Git commands with live search, and copy any command with one click.">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -12,14 +12,10 @@
   <aside class="sidebar">
     <div class="brand">
       <div class="logo">W/</div>
-      <div>
-        <div class="brand-name">WEB<span>CHEAT</span></div>
-        <div class="brand-sub">TERMINAL / REFERENCE</div>
-      </div>
+      <div class="brand-name">WEB<span>CHEAT</span></div>
     </div>
     <div class="sidebar-scroll">
       <nav aria-label="Workspace">
-        <div class="nav-label">WORKSPACE</div>
         <button class="nav active" type="button" data-nav="overview"><span class="ico">⌂</span> Overview</button>
         <button class="nav" type="button" data-nav="browse"><span class="ico">⌕</span> Browse all</button>
         <button class="nav" type="button" data-nav="favorites"><span class="ico">☆</span> Favorites <span class="nav-count" id="fav-count"></span></button>
@@ -31,10 +27,6 @@
         <ul id="history-list" class="history-list"></ul>
       </div>
     </div>
-    <div class="sidebar-bottom">
-      <div class="status"><i></i> ALL SYSTEMS OPERATIONAL</div>
-      <p id="count-note">A compact reference space for everyday development.</p>
-    </div>
   </aside>
 
   <div class="main">
@@ -43,9 +35,9 @@
         <span class="logo logo-small">W/</span>
         <span class="brand-name">WEB<span>CHEAT</span></span>
       </button>
-      <div class="crumb">workspace / <b id="crumb-current">overview</b></div>
+      <div class="crumb"><b id="crumb-current">overview</b></div>
       <div class="top-actions">
-        <button class="search-mini" id="quick-search" type="button">Quick search <kbd>⌘ K</kbd></button>
+        <button class="search-mini" id="quick-search" type="button"><span>Quick search</span> <kbd>⌘ K</kbd></button>
         <a class="github" href="https://github.com/erffanhub-00/web-cheat-terminal" target="_blank" rel="noopener">↗ GitHub</a>
       </div>
     </header>
@@ -54,34 +46,26 @@
 
     <main class="content">
       <div id="hero">
-        <div class="hero-row">
-          <div>
-            <div class="eyebrow">PERSONAL DEVELOPER REFERENCE</div>
-            <h1>Less searching.<br><em>More building.</em></h1>
-            <p class="lead">A focused collection of commands and technical notes across Linux, PowerShell, Git and Docker. Find what you need and get back to work.</p>
-          </div>
-          <div class="hero-mark">WCT — 001<br>FIELD NOTES / 2026</div>
-        </div>
+        <h1>Less searching.<br><em>More building.</em></h1>
       </div>
 
       <label class="searchbox">
         <span class="search-icon">⌕</span>
-        <input id="search" type="search" placeholder="Search commands… (try: docker ps)" autocomplete="off" spellcheck="false" aria-label="Search commands">
-        <span class="search-hint" id="search-hint">LIVE SEARCH</span>
+        <input id="search" type="search" placeholder="Search commands" autocomplete="off" spellcheck="false" aria-label="Search commands">
         <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">✕</button>
       </label>
 
       <section id="view-overview">
-        <div class="section-head"><h2>Explore categories</h2><span>01 — LIBRARY</span></div>
+        <div class="section-head"><h2>Categories</h2></div>
         <div class="categories" id="category-cards"></div>
 
         <div class="lower">
           <section class="panel" aria-label="Essential commands">
-            <div class="panel-head"><h3>Essential commands</h3><button class="panel-link" id="essential-all" type="button">VIEW ALL ↗</button></div>
+            <div class="panel-head"><h3>Essential commands</h3><button class="panel-link" id="essential-all" type="button">View all</button></div>
             <div id="essential-list"><p class="panel-empty">Loading…</p></div>
           </section>
           <section class="panel" aria-label="Quick access">
-            <div class="panel-head"><h3>Quick access</h3><span>POPULAR</span></div>
+            <div class="panel-head"><h3>Quick access</h3></div>
             <div class="quick-list" id="quick-list"><p class="panel-empty">Loading…</p></div>
           </section>
         </div>
@@ -105,23 +89,18 @@
             <ul id="list" class="result-list"></ul>
           </section>
           <aside class="panel detail" id="detail" aria-label="Details">
-            <div class="detail-empty">Pick a command to see it in full — what it does, an example, and the copy button live here.</div>
+            <div class="detail-empty">Select a command.</div>
           </aside>
         </div>
       </section>
 
       <section id="view-history" class="hidden">
-        <div class="section-head"><h2>History</h2><button class="panel-link" id="clear-history-view" type="button">CLEAR</button></div>
+        <div class="section-head"><h2>History</h2><button class="panel-link" id="clear-history-view" type="button">Clear</button></div>
         <div class="panel">
           <ul id="history-view-list" class="history-view-list"></ul>
-          <p class="panel-empty hidden" id="history-empty">Nothing here yet — commands you view or copy will show up here.</p>
+          <p class="panel-empty hidden" id="history-empty">No history yet.</p>
         </div>
       </section>
-
-      <footer class="footer">
-        <span>WEB CHEAT TERMINAL / PERSONAL KNOWLEDGE BASE</span>
-        <span>BUILT FOR BUILDING — NOT DISTRACTION.</span>
-      </footer>
     </main>
   </div>
 </div>

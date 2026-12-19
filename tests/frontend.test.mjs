@@ -13,6 +13,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const appSource = readFileSync(path.join(root, 'public', 'app.js'), 'utf8');
 const indexHtml = readFileSync(path.join(root, 'public', 'index.html'), 'utf8');
 const adminHtml = readFileSync(path.join(root, 'public', 'admin.html'), 'utf8');
+const stylesCss = readFileSync(path.join(root, 'public', 'styles.css'), 'utf8');
 
 function makeClassList() {
   const set = new Set();
@@ -208,16 +209,53 @@ test('history: bad stored data is ignored', async () => {
 test('public page has no link to /admin; admin page has the login', () => {
   assert.ok(!indexHtml.includes('href="/admin"'), 'admin link must not appear on the public site');
   assert.match(indexHtml, /Less searching/);
-  assert.match(indexHtml, /Explore categories/);
+  assert.match(indexHtml, />Categories</);
   assert.match(adminHtml, /Admin login/);
+});
+
+test('minimal cleanup: filler text is gone and type stays readable', () => {
+  const filler = [
+    'PERSONAL DEVELOPER REFERENCE',
+    'A focused collection of commands',
+    'WCT — 001',
+    'FIELD NOTES / 2026',
+    'TERMINAL / REFERENCE',
+    'ALL SYSTEMS OPERATIONAL',
+    'A compact reference space',
+    'WEB CHEAT TERMINAL / PERSONAL KNOWLEDGE BASE',
+    'BUILT FOR BUILDING',
+    '01 — LIBRARY',
+    'POPULAR',
+    'PRESS ENTER',
+    'LIVE SEARCH',
+    'workspace /',
+    'Shell commands, system tools',
+    'Windows shell, automation',
+    'Version control workflows',
+    'Containers, images, compose',
+    'MIN READ',
+    'OWNER ONLY',
+    'ADMIN PANEL',
+    'Only the owner can manage commands',
+  ];
+  for (const text of filler) {
+    assert.ok(!indexHtml.includes(text), `index filler remains: ${text}`);
+    assert.ok(!adminHtml.includes(text), `admin filler remains: ${text}`);
+    assert.ok(!appSource.includes(text), `app filler remains: ${text}`);
+  }
+  assert.match(stylesCss, /--muted: #a7abb8/);
+  assert.match(stylesCss, /body \{[\s\S]*?font-size: 15px/);
+  assert.match(stylesCss, /\.detail \.desc \{[^}]*font-size: 16px; line-height: 1\.7/);
+  assert.ok(!/font-size: (?:9|10|11|12)px/.test(stylesCss), 'public CSS has type below the readable floor');
+  assert.ok(!/font: (?:9|10)px/.test(stylesCss), 'public CSS has a micro-label below 11px');
 });
 
 test('overview: category cards, sidebar nav and mobile chips use live counts', async () => {
   const app = await loadApp({ categories: FIXTURE_CATEGORIES, essential: FIXTURE_ESSENTIAL });
   const cards = app.elements['category-cards'].innerHTML;
   assert.match(cards, /data-cat-card="linux"/);
-  assert.match(cards, /513 ITEMS/);
-  assert.match(cards, /214 ITEMS/);
+  assert.match(cards, />513</);
+  assert.match(cards, />214</);
   assert.match(cards, /\$_/); // Linux glyph
   const nav = app.elements['nav-categories'].innerHTML;
   assert.match(nav, /data-nav="category" data-cat="docker"/);
@@ -227,7 +265,6 @@ test('overview: category cards, sidebar nav and mobile chips use live counts', a
   assert.match(chips, /data-nav="favorites"/);
   assert.match(chips, /data-nav="history"/);
   assert.match(chips, /data-cat="powershell"/);
-  assert.match(app.elements['count-note'].textContent, /1392 commands/);
 });
 
 test('overview panels: essential snippets and quick access are real entries', async () => {
@@ -246,12 +283,12 @@ test('overview panels: essential snippets and quick access are real entries', as
 test('snippet copy button copies the command and records history', async () => {
   const app = await loadApp({ categories: FIXTURE_CATEGORIES, essential: FIXTURE_ESSENTIAL });
   const button = fakeButton({ copyId: '1' });
-  button.textContent = 'COPY';
+  button.textContent = 'Copy';
   app.fireDocument('click', clickOn({ '[data-copy-id]': button }));
   await new Promise((resolve) => setTimeout(resolve, 10));
   assert.deepEqual(app.clipboard, ['docker ps']);
   assert.deepEqual(JSON.parse(app.storage.get('ct-history')), [{ id: 1, command: 'docker ps' }]);
-  assert.equal(button.textContent, 'COPIED');
+  assert.equal(button.textContent, 'Copied');
 });
 
 test('category card and nav switch to a filtered browse view', async () => {

@@ -12,10 +12,7 @@
 <header class="topbar admin-topbar">
   <div class="brand">
     <div class="logo">W/</div>
-    <div>
-      <div class="brand-name">WEB<span>CHEAT</span></div>
-      <div class="brand-sub">ADMIN PANEL</div>
-    </div>
+    <div class="brand-name">WEB<span>CHEAT</span></div>
   </div>
   <div class="top-actions">
     <a class="github" href="/">← Back to the site</a>
@@ -30,9 +27,7 @@
   </div>
 
   <section id="login-view" class="card login-card">
-    <div class="eyebrow">OWNER ONLY</div>
     <h1>Admin login</h1>
-    <p class="dim">Only the owner can manage commands. Visitors never see this page's controls.</p>
     <form id="login-form">
       <label>Password
         <input id="password" type="password" autocomplete="current-password" required>
@@ -69,7 +64,6 @@
         <label>Title <input id="f-title" required></label>
         <label>Description
           <textarea id="f-description" rows="4"></textarea>
-          <span class="form-hint">The description is what the site teaches — write it like a short explanation.</span>
         </label>
         <label>Category
           <span class="field-row">
@@ -124,12 +118,12 @@
     <div id="tab-import" class="tab-panel hidden">
       <div class="card">
         <h2>Export</h2>
-        <p class="dim">Download everything as one JSON file — the same seed format the site and the terminal app use. Edit it and import it back.</p>
+        <p class="dim">Download all entries as JSON.</p>
         <button id="export-btn" class="primary-btn" type="button">Download entries (.json)</button>
       </div>
       <div class="card">
         <h2>Import</h2>
-        <p class="dim">Upload a JSON file in the seed format (<code>{categories, entries}</code>) or a flat list of entries. A preview shows what would change before anything is written: new commands are added, existing ones are updated only where the file has more to say, the rest stays untouched.</p>
+        <p class="dim">Upload seed-format JSON (<code>{categories, entries}</code>) or a flat entry list. Preview changes before importing.</p>
         <div class="import-row">
           <label class="file-btn">Choose a JSON file
             <input id="import-file" type="file" accept="application/json,.json" hidden>
