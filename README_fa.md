@@ -1,3 +1,5 @@
+![Web Cheat-Terminal](assets/banner-jellykit.svg)
+
 # web-cheat-terminal
 
 > [English](README.md)
